@@ -1,4 +1,4 @@
-# Why Antler?
+## Why Antler?
 
 In running tests with existing tools, I found that the job for congestion
 control work tends to be time consuming and error prone, as it involves more
@@ -28,3 +28,13 @@ linking results from prior runs so a complete result tree is always available.
 Results may be published using an internal, embedded web server. Finally, all of
 the configuration is done using [CUE](https://cuelang.org/), a data language
 that helps avoid config mistakes and duplication.
+
+## Features
+
+## Caveats
+
+### CUE
+
+### Visualization
+
+### UDP Latency Accuracy Limits
