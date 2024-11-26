@@ -1,6 +1,4 @@
-# Home
-
-## Why Antler?
+# Why Antler?
 
 In running tests with existing tools, I found that the job for congestion
 control work tends to be time consuming and error prone, as it involves more
