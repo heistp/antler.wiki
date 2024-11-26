@@ -52,7 +52,8 @@ that helps avoid config mistakes and duplication.
     isochronous, to VBR or bursty traffic, or combinations in one flow
   * Support for setting arbitrary sockopts, including CCA and the DS field
   * HMAC signing to protect servers against unauthorized use
-* Sampling of Linux socket stats via netlink sock_diag subsystem
+* Sampling of Linux socket stats via netlink sock_diag subsystem (e.g.
+  delivery rate, TCP RTT, etc.)
 * Configuration using [CUE](https://cuelang.org/), to support test parameter
   combinations, schema definition, data validation and config reuse
 * Configurable hierarchy of "runners", that may execute in serial or parallel
@@ -83,17 +84,17 @@ that helps avoid config mistakes and duplication.
 ## Caveats
 
 There are several caveats which are worth considering before working with
-Antler, described here.
+Antler.
 
 ### CUE
 
 CUE has helped with Antler's configuration, but developing tests may take longer
-than expected, as CUE is a new language that isn't always intuitive at first.
-CUE is also only at version 0.1, and some aspects of the configuration require
-cumbersome or confusing syntax.
+than expected.  CUE is a new language, only at version 0.1, that isn't always
+intuitive at first.  Some aspects of the configuration require cumbersome or
+confusing syntax.
 
 CUE also has a memory consumption problem, reported
-[here](https://github.com/cue-lang/cue/issues/3452) that currently makes it
+[here](https://github.com/cue-lang/cue/issues/3452), that currently makes it
 unusable for large test suites.  For example, the
 [sce-tests](https://github.com/heistp/sce-tests) suite contains 376 tests and
 takes 10 GB of resident memory size to parse the config.  Once the config is
@@ -103,8 +104,8 @@ an alternative config option will need to be found.
 
 ### Visualization
 
-Antler's plots need to be more flexible than they are.  There are time series
-and FCT plots that use Google Charts, and one may set arbitrary config using the
+Antler's plots could be more flexible than they are.  There are time series and
+FCT plots that use Google Charts, and one may set arbitrary config using the
 `Options` field from CUE, but several important things are not possible:
 
 * Visualizing data across multiple test results, e.g. candlestick plots
@@ -112,7 +113,7 @@ and FCT plots that use Google Charts, and one may set arbitrary config using the
 * Allowing the user to choose what's plotted
 * Targeting plotting packages other than Google Charts
 
-More work is needed on Antler's data visualization.
+More work is needed on data visualization with Antler.
 
 ### UDP Latency Accuracy Limits
 
@@ -128,5 +129,5 @@ gives some idea (note the log scale on the vertical axis):
 While the UDP results are still useful for tests at Internet RTTs, if
 microsecond level accuracy is required, external tools should be invoked using
 the System runner, or the times may be interpreted from pcaps instead.  In the
-future, either the traffic generation or the entire node may be rewritten in
-another language, if required.
+future, either the traffic generation, or the entire node itself, may be
+rewritten in another language.
