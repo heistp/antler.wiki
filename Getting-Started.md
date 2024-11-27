@@ -16,4 +16,32 @@ a symlink to antler may be created in /usr/local/bin, e.g.
 
 ## Quick Start
 
-TODO
+Choose a project name and replace "name" with yours below.  Either it must be a
+valid Go package name (`letter { letter | unicode_digit }`), or it will be
+converted to one for use as the CUE package name.
+
+1. `mkdir name && cd $_`
+1. `antler init`
+1. `antler list` (optional, parses config and lists the one "mix" test)
+1. `sudo antler run`
+
+`antler run` will create and configure namespaces, run the tests, and produce an
+index.html file with links to the results.  Expect this two take around two
+minutes.  After the run is complete, open `results/latest/index.html` in a
+browser to find two tests with links to the time series plots, log files, system
+info and pcaps.  You will notice that each test run gets a dated directory name
+under the `results` directory, and that `latest` is a symlink that always points
+to the latest result.
+
+The included test, named "mix", shows competition between TCP CUBIC and TCP BBR
+at a chosen RTT, while a background UDP flow runs with periodic bursts of eight
+MTU-sized packets.  In `name.cue` (where name is your package name), note how a
+CUE list comprehension is used to generate a list of two tests with RTTs of 10
+and 20 ms.
+
+Play with any of the parameters in the CUE files to see how they change the
+results.  When re-running the test after a config change, use `sudo antler run
+-a` to ensure all the tests is re-run (see
+[Incremental Test Runs](CLI#incremental-test-runs) for additional info).
+
+This gives a sense of what Antler can do!
