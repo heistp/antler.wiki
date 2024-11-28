@@ -9,11 +9,8 @@ configuration.
 
 The `antler init` command creates a sample project that's ready for use.  See
 [Quick Start](Configuration#quick-start) for more info on the project that the
-`init` command creates.
-
-> [!NOTE]
-> `antler init` must be run in an empty directory, and the name of the directory
-> is used for the CUE package name.
+`init` command creates.  `antler init` must be run in an empty directory, and
+the name of the directory is used as the CUE package name.
 
 ## Checking Configuration (antler vet)
 
@@ -37,7 +34,7 @@ an incremental test run, meaning it runs:
 * Tests that have not been run before (includes new or renamed Tests)
 * Tests that ran before but ended in an error
 
-Any Tests that were not run will have their results symlinked from a prior run
+Any Tests that were not run will have their results hard linked from a prior run
 (if available).  That way, the latest result directory always contains results
 from all Tests that were run.
 
@@ -46,7 +43,19 @@ to run/re-run, or all Tests may be run using `antler run -a`.
 
 ## Running Reports (antler report)
 
+The `antler report` command may be used to re-run Reports, without having to
+take the time to re-run the associated Tests, making it faster to make changes
+that only affect the [Reports](Configuration#reports) configuration.  It takes
+no arguments, and always re-runs all reports.
+
+If a Report is generated and the output file contains exactly the same contents
+as a prior version, it is hard linked to the prior version ro reduce disk usage.
+
 ## HTTP Server (antler server)
+
+The `antler server` command runs a web server that serves the project's results
+directory as static content.  By default, it listens on port 8080, but this can
+be changed in the [Server](Configuration#server) configuration.
 
 ## Filter Arguments
 
