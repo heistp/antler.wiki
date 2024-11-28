@@ -42,6 +42,6 @@ and 20 ms.
 Play with any of the parameters in the CUE files to see how they change the
 results.  When re-running the test after a config change, use `sudo antler run
 -a` to ensure all the tests is re-run (see
-[Incremental Test Runs](CLI#incremental-test-runs) for additional info).
+[Running Tests](CLI#running-tests-antler-run) for additional info).
 
 This gives a sense of what Antler can do!
