@@ -85,6 +85,30 @@ for some typical ways to configure Google Charts for Antler.
 
 ## MultiReport
 
+MultiReports can generate a report that processes data from multiple Tests.
+Currently, the only MultiReport implementation is the Index report, which
+generates index.html after all Tests are run.
+
 ## Results
 
+The top-level Results field is used to control where and how Test results are
+stored.  All results are saved non-destructively, first to a working directory
+(by default "in-progress"), which is then moved to a dated directory name when
+the Test run is complete.  These directory names can be set in Results.  Any
+changes to this configuration requires re-running all Tests.
+
+### Codecs
+
+The Codec field in Results may be used to configure file encoder/decoders, e.g.
+for file compression.  When an output file is named with one of the configured
+extensions, it's encoded transparently when written.  Support for zstd, gzip, xz
+and bzip2 is added by default, and new Codecs may be added by setting values in
+the Codec map.  The Codec ID should match the executable name for convenience,
+though the name, arguments and extensions can all be configured (see the #Codec
+definition).
+
 ## Server
+
+Antler has a builtin web server for serving a project's results (TODO insert
+link to server CLI).  The top-level Server field may be used to configure this
+server.  The ListenAddr field sets the server's listen address.
