@@ -1,28 +1,32 @@
 ## Running as Root
 
 Antler only needs to run as root when working with Linux network namespaces, or
-executing System commands in CUE that require root.  TODO update this section.
-
-In general, there should be **no need** to run `antler` as root when running
-tests that don't need network namespaces.  Likewise, `antler` commands that have
-no need for root access, such as `init`, `list`, `vet` and `server`, should not
-be run as root.
+executing System commands in CUE that require root.  In general, there should be
+**no need** to run `antler` as root when running tests that don't need network
+namespaces.  Likewise, `antler` commands that have no need for root access, such
+as `init`, `list`, `vet` and `server`, should not be run as root.  The `report`
+command may need to run as root, if root owns the results directory.
 
 ## Public Servers
 
-Running Antler in public networks carries some additional risks:
+Tips for running tests on public networks:
 
-* Malicious clients may attempt to connect to test servers, possibly corrupting
-  the results.
-* Some test parameters may be intercepted by on-path attackers, possibly
-  exposing information that should be kept private.
+* Set HMAC to true for any Tests that will run on public networks.  To enable it
+  for all Tests, use the CUE `#Test: HMAC: true`.
+* Avoid running Antler nodes on public networks as root unless it's absolutely
+  necessary.  The Sudo field in Node defaults to false, and this should ideally
+  be left as such for public nodes.
 
-To protect test servers, HMAC may be set to true for any Tests that will be run
-on public networks.  This makes it difficult for rogue clients to initiate
-unauthorized Tests, or to perform on-path manipulation of parameters or data
-sent from clients to servers.  It does not however prevent sophisticated on-path
-replay attacks, which may be used to inject spurious results, despite that it's
-unclear what would motivate someone to perform such an attack.
+Running Antler in public networks comes with the risk that malicious clients may
+attempt to connect to test servers, possibly corrupting the results.
+Fortunately, since Antler starts and stops test nodes before and after each
+Test, the window of opportunity for attacking the server is relatively small.
+However, Antler provides optional HMAC protection for Test headers, which makes
+it difficult for rogue clients to initiate unauthorized Tests, or to perform
+on-path manipulation of parameters or data sent from clients to servers.  It
+does not, however, prevent on-path replay attacks, which may be used to inject
+spurious results (although it's unclear what would motivate someone to perform
+such an attack).
 
 ## Google Charts
 
