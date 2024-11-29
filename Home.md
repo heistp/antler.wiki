@@ -93,14 +93,16 @@ than expected.  CUE is a new language, only at version 0.1, that isn't always
 intuitive at first.  Some aspects of the configuration require cumbersome or
 confusing syntax.
 
-CUE also has a memory consumption problem, reported
-[here](https://github.com/cue-lang/cue/issues/3452), that currently makes it
-unusable for large test suites.  For example, the
-[sce-tests](https://github.com/heistp/sce-tests) suite contains 376 tests and
-takes 10 GB of resident memory size to parse the config.  Once the config is
-parsed, running the tests takes only a small fraction of that.  Antler is
-currently pinned to CUE v0.5 due to this problem, and if it isn't solved soon,
-an alternative config option will need to be found.
+CUE's evaluator is also currently being re-written, and it has a problem with
+memory consumption, as reported
+[here](https://github.com/cue-lang/cue/issues/3452), that makes it unusable for
+large test packages.  For example,
+[sce-tests](https://github.com/heistp/sce-tests) contains 376 tests and takes 10
+GB of resident memory size to parse the config.  Once the config is parsed,
+running the tests takes only a small fraction of that.  Antler is currently
+pinned to CUE v0.5 due to this problem.  To accomodate larger packages, either
+increase the amount of physical memory available, or split large test packages
+into multiple packages when necessary.
 
 ### Visualization
 
