@@ -41,12 +41,50 @@ namespaces are automatically cleaned up at the end of the test.  Any
 configuration changes made outside of network namespaces must be cleaned up
 explicitly to prevent "config bleed" between tests.
 
+### Sampling Data
+
+For stream tests using `Upload` or `Download`, data may be sampled using either
+of the following methods, or both:
+
+* Set `IOSampleInterval` to some duration to choose the minimum amount of time
+  between recording the amount of data transferred according to the read/write
+  calls from userspace.
+* Set `TCPInfoInterval` to some duration to choose the amount of time between
+  recording `tcp_info` data for the stream, obtained from the Linux kernel.
+
+### Durations
+
+In [config.cue](../blob/main/config.cue), there are a number of places where
+`Duration`s are used.  These are durations in time, specified as a string, using
+the format defined [here](https://pkg.go.dev/time#ParseDuration).
+
 ### Timeouts
 
 Tests have a `Timeout` field, which sets the maximum amount of time a test can
 run for.  To change this setting for an entire project, one can set `#Test:
 Timeout` to some desired duration, like "20m" for twenty minutes.  Timeouts may
 also be set individually for each test.
+
+### Templates
+
+CUE files with the extension `.cue.tmpl` are converted into `.cue` files using
+[Go template syntax](https://pkg.go.dev/text/template).  This can be used to
+inject fields or values that are hard to obtain from CUE.  The following
+template functions are available:
+
+* `expRand` returns a list of n random numbers on an exponential distribution,
+  with the given rate parameter (1.0 is a useful default)
+* `expRandDuration` returns a list of n random durations, deviating from a mean
+  duration on an exponential distribution, with the given rate parameter (1.0 is
+  a useful default)
+* `lognRand` returns a list of n random numbers on a lognormal distribution,
+  with the given 5th and 95th percentile values
+* `lognRandBytes` returns a list of n random bytes on a lognormal distribution,
+  with the given 5th and 95th percentile values
+
+See the `Schedule` definition in
+[fct.cue.tmpl](https://github.com/heistp/antler/blob/main/examples/fct.cue.tmpl)
+for an example.
 
 ### Reports
 
