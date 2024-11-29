@@ -6,12 +6,12 @@
 1. `cd antler`
 1. `make` (builds node binaries, installs antler command)
 
-To run antler, the binary must be in your PATH, or the full path must be
-specified.  Typically, you add ~/go/bin to your PATH so you can run binaries
+To run `antler`, the binary must be in your `PATH`, or the full path must be
+specified.  Typically, you add `~/go/bin` to your `PATH` so you can run binaries
 installed by Go.
 
-*Note:* if using sudo and the `secure_path` option is set in /etc/sudoers,
-a symlink to antler may be created in /usr/local/bin, e.g.
+*Note:* if using sudo and the `secure_path` option is set in `/etc/sudoers`,
+a symlink to antler may be created in `/usr/local/bin`, e.g.
 `sudo ln -s /home/user/go/bin/antler /usr/local/bin`.
 
 ## Quick Start

@@ -11,18 +11,18 @@ command may need to run as root, if root owns the results directory.
 
 Tips for running tests on public networks:
 
-* Set HMAC to true for any Tests that will run on public networks.  To enable it
-  for all Tests, use the CUE `#Test: HMAC: true`.
+* Set HMAC to true for any tests that will run on public networks.  To enable it
+  for all tests, use the CUE `#Test: HMAC: true`.
 * Avoid running Antler nodes on public networks as root unless it's absolutely
-  necessary.  The Sudo field in Node defaults to false, and this should ideally
-  be left as such for public nodes.
+  necessary.  The `Sudo` field in `Node` defaults to false, and this should
+  ideally be left as such for public nodes.
 
 Running Antler in public networks comes with the risk that malicious clients may
 attempt to connect to test servers, possibly corrupting the results.
 Fortunately, since Antler starts and stops test nodes before and after each
-Test, the window of opportunity for attacking the server is relatively small.
-However, Antler provides optional HMAC protection for Test headers, which makes
-it difficult for rogue clients to initiate unauthorized Tests, or to perform
+test, the window of opportunity for attacking the server is relatively small.
+However, Antler provides optional HMAC protection for test headers, which makes
+it difficult for rogue clients to initiate unauthorized tests, or to perform
 on-path manipulation of parameters or data sent from clients to servers.  It
 does not, however, prevent on-path replay attacks, which may be used to inject
 spurious results (although it's unclear what would motivate someone to perform

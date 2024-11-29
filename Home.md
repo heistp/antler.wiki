@@ -132,6 +132,6 @@ gives some idea (note the log scale on the vertical axis):
 
 While the UDP results are still useful for tests at Internet RTTs, if
 microsecond level accuracy is required, external tools should be invoked using
-the System runner, or the times may be interpreted from pcaps instead.  In the
+the `System` runner, or the times may be interpreted from pcaps instead.  In the
 future, either the traffic generation, or the entire node itself, may be
 rewritten in another language.
