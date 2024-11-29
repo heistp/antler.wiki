@@ -86,12 +86,14 @@ that helps avoid config mistakes and duplication.
 There are several caveats which are worth considering before working with
 Antler.
 
-### CUE
+### CUE Syntax
 
 CUE has helped with Antler's configuration, but developing tests may take longer
 than expected.  CUE is a new language, only at version 0.1, that isn't always
 intuitive at first.  Some aspects of the configuration require cumbersome or
 confusing syntax.
+
+### CUE Evaluator
 
 CUE's evaluator is also currently being re-written, and it has a problem with
 memory consumption, as reported

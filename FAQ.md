@@ -6,7 +6,7 @@ there is a problem with excessive memory consumption, reported
 packages, either increase the amount of physical memory available, or split
 large test packages into multiple packages when necessary.
 
-See [CUE](Home#cue) for more information.
+See [CUE Evaluator](Home#cue-evaluator) for more information.
 
 ## Why does the plotted Linux delivery rate sometimes look incorrect?
 
