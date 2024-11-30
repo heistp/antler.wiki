@@ -9,7 +9,7 @@ command may need to run as root, if root owns the results directory.
 
 ## Public Servers
 
-Tips for running tests on public networks:
+When running tests on public networks:
 
 * Set HMAC to true for any tests that will run on public networks.  To enable it
   for all tests, use the CUE `#Test: HMAC: true`.
