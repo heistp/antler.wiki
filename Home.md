@@ -89,22 +89,23 @@ Antler.
 ### CUE Syntax
 
 CUE has helped with Antler's configuration, but developing tests may take longer
-than expected.  CUE is a new language, only at version 0.1, that isn't always
-intuitive at first.  Some aspects of the configuration require cumbersome or
-confusing syntax.
+than expected.  CUE is a new language that isn't always intuitive at first.
+Be sure to read the [CUE documentation](https://cuelang.org/docs/), at the very
+least the Introduction and Tour.
 
 ### CUE Evaluator
 
 CUE's evaluator is also currently being re-written, and it has a problem with
 memory consumption, as reported
-[here](https://github.com/cue-lang/cue/issues/3452), that makes it unusable for
-large test packages.  For example,
-[sce-tests](https://github.com/heistp/sce-tests) contains 376 tests and takes 10
-GB of resident memory size to parse the config.  Once the config is parsed,
-running the tests takes only a small fraction of that.  Antler is currently
-pinned to CUE v0.5 due to this problem.  To accomodate larger packages, either
-increase the amount of physical memory available, or split large test packages
-into multiple packages when necessary.
+[here](https://github.com/cue-lang/cue/issues/3452).  Antler is currently pinned
+to CUE v0.5 due to this problem.
+
+Workarounds were added in Antler v0.7.1 (avoidance of disjunctions) that reduce
+consumption significantly, but it may still be problematic for large test
+packages.  To accomodate larger packages, either increase the amount of physical
+memory available, or split large test packages into multiple packages when
+necessary.  Once the config is parsed, running the tests typically takes much
+less memory.
 
 ### Visualization
 
