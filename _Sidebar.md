@@ -19,7 +19,7 @@
   * [HTTP Server](CLI#http-server-antler-server)
   * [Filter Arguments](CLI#filter-arguments)
 * [Security and Privacy](Security-and-Privacy)
-  * [Running as root](Security-and-Privacy#running-as-root)
+  * [Users](Security-and-Privacy#users)
   * [Public Servers](Security-and-Privacy#public-servers)
   * [Google Charts](Security-and-Privacy#google-charts)
 * [FAQ](FAQ)

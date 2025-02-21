@@ -23,7 +23,8 @@ converted to one for use as the CUE package name.
 1. `mkdir name && cd $_`
 1. `antler init`
 1. `antler list` (optional, parses config and lists the one "mix" test)
-1. `sudo antler run`
+1. `sudo antler run` (optional,
+   [run as regular user](#Security-and-Privacy#running-as-regular-user))
 
 `antler run` will create and configure namespaces, run the tests, and produce an
 index.html file with links to the results.  Expect this two take around two
@@ -41,7 +42,8 @@ and 20 ms.
 
 Play with any of the parameters in the CUE files to see how they change the
 results.  When re-running the test after a config change, use `sudo antler run
--a` to ensure all the tests is re-run (see
-[Running Tests](CLI#running-tests-antler-run) for additional info).
+-a` to ensure all the tests are re-run (see
+[Running Tests](CLI#running-tests-antler-run) for additional info, and remove
+`sudo` if running as a regular user).
 
 This gives a sense of what Antler can do!

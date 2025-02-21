@@ -1,10 +1,10 @@
 ## Why is Antler slow to start up?
 
 The CUE evaluator is currently being re-written to improve performance, and
-there is a problem with excessive memory consumption, reported
-[here](https://github.com/cue-lang/cue/issues/3452).  To accomodate larger
-packages, either increase the amount of physical memory available, or split
-large test packages into multiple packages when necessary.
+there is a problem with excessive memory consumption when using large packages,
+reported [here](https://github.com/cue-lang/cue/issues/3452).  To accomodate
+larger packages, either increase the amount of physical memory available, or
+split large test packages into multiple packages when necessary.
 
 See [CUE Evaluator](Home#cue-evaluator) for more information.
 

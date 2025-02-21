@@ -98,10 +98,10 @@ least the Introduction and Tour.
 CUE's evaluator is also currently being re-written, and it has a problem with
 memory consumption, as reported
 [here](https://github.com/cue-lang/cue/issues/3452).  Antler is currently pinned
-to CUE v0.5 due to this problem.
+to CUE v0.5 due to this.
 
 Workarounds were added in Antler v0.7.1 (avoidance of disjunctions) that reduce
-consumption significantly, but it may still be problematic for large test
+consumption significantly, but it may still be an issue for large test
 packages.  To accomodate larger packages, either increase the amount of physical
 memory available, or split large test packages into multiple packages when
 necessary.  Once the config is parsed, running the tests typically takes much
