@@ -1,9 +1,10 @@
 Antler's command line interface (CLI) is used to perform all operations on test
 projects.  See [Configuration](#Configuration) for info on project
-configuration.
+configuration.  See also [Security and Privacy](Security-and-Privacy) for info
+on running Antler as root vs a regular user.
 
 > [!NOTE]
-> Each of the `antler` commands must be run in the project's directory.
+> Each of the `antler` commands must be run in the project's directory. 
 
 ## Creating a Sample Project (antler init)
 
@@ -34,9 +35,9 @@ an incremental test run, meaning it runs:
 * Tests that have not been run before (includes new or renamed tests)
 * Tests that ran before but ended in an error
 
-Any tests that were not run will have their results hard linked from a prior run
-(if available).  That way, the latest result directory always contains results
-from all tests that were run.
+Any tests that were already run before will have their results hard linked from
+a prior run.  That way, the latest result directory always contains results for
+all tests that were run.
 
 [Filter arguments](#filter-arguments) may be supplied to select specific tests
 to run/re-run, or all tests may be run using `antler run -a`.

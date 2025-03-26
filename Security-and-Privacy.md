@@ -57,12 +57,12 @@ Running Antler in public networks comes with the risk that malicious clients may
 attempt to connect to test servers, possibly corrupting the results.
 Fortunately, since Antler starts and stops test nodes before and after each
 test, the window of opportunity for attacking the server is relatively small.
-However, Antler provides optional HMAC protection for test headers, which makes
+Also, Antler provides optional HMAC protection for test headers, which makes
 it difficult for rogue clients to initiate unauthorized tests, or to perform
-on-path manipulation of parameters or data sent from clients to servers.  It
-does not, however, prevent on-path replay attacks, which may be used to inject
-spurious results (although it's unclear what would motivate someone to perform
-such an attack).
+on-path manipulation of parameters or data sent from clients to servers.  HMAC
+protection does not, however, prevent on-path replay attacks, which may be used
+to inject spurious results (although it's unclear what would motivate someone to
+perform such an attack).
 
 ## Google Charts
 

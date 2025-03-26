@@ -81,6 +81,15 @@ that helps avoid config mistakes and duplication.
 * Optional result streaming during test (may be configured to deliver only some
   results, e.g. logs, but not pcaps)
 
+### Security
+
+* Antler may be run as a regular user, and sudo used for only those commands
+  that require it
+* Test clients and servers are ephemeral, so attacks are more difficult and less
+  productive
+* Test traffic headers are signed with an HMAC, to protect test servers against
+  unauthorized use
+
 ## Caveats
 
 There are several caveats which are worth considering before working with
@@ -98,7 +107,10 @@ least the Introduction and Tour.
 CUE's evaluator is also currently being re-written, and it has a problem with
 memory consumption, as reported
 [here](https://github.com/cue-lang/cue/issues/3452).  Antler is currently pinned
-to CUE v0.5 due to this.
+to CUE v0.5 due to this.  Antler will move to a new version of CUE once the new
+evaluator is completed, and the
+[performance umbrella issue](https://github.com/cue-lang/cue/issues/2850)
+is resolved.
 
 Workarounds were added in Antler v0.7.1 (avoidance of disjunctions) that reduce
 consumption significantly, but it may still be an issue for large test

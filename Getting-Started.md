@@ -1,6 +1,6 @@
 ## Installation
 
-1. Install [Go](https://go.dev/dl) (1.21 or later required)
+1. Install [Go](https://go.dev/dl) (check `go.mod` for minimum version)
 1. `mkdir -p ~/go/src/github.com/heistp && cd $_`
 1. `git clone https://github.com/heistp/antler`
 1. `cd antler`
@@ -20,7 +20,8 @@ Choose a project name and replace "name" with yours below.  Either it must be a
 valid Go package name (`letter { letter | unicode_digit }`), or it will be
 converted to one for use as the CUE package name.
 
-1. `mkdir name && cd $_`
+1. `mkdir name`
+1. `cd name`
 1. `antler init`
 1. `antler list` (optional, parses config and lists the one "mix" test)
 1. `sudo antler run` (optional,
