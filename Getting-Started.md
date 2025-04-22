@@ -1,3 +1,10 @@
+## System Requirements
+
+At present, Antler requires Linux.  Is is known to work on Ubuntu, Arch and
+Manjaro.  Other distros should work, but some may require modifictions to the
+examples, or installation of additional packages.  File an
+[issue](https://github.com/heistp/antler/issues) if there are any problems.
+
 ## Installation
 
 1. Install [Go](https://go.dev/dl) (check `go.mod` for minimum version)
