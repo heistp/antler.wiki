@@ -104,20 +104,19 @@ least the Introduction and Tour.
 
 ### CUE Evaluator
 
-CUE's evaluator is also currently being re-written, and it has a problem with
-memory consumption, as reported
-[here](https://github.com/cue-lang/cue/issues/3452).  Antler is currently pinned
-to CUE v0.5 due to this.  Antler will move to a new version of CUE once the new
-evaluator is completed, and the
-[performance umbrella issue](https://github.com/cue-lang/cue/issues/2850)
-is resolved.
+Large test packages may take more memory than expected to parse. Since moving
+from CUE 0.5 to CUE 0.16.1 in Antler v1.1 however, memory consumption was cut by
+about 1/3, so it has significantly improved. It now takes around around 135 MB
+to parse the examples package, and 2.2 GB to parse the much larger sce-tests
+package. Tips for managing this problem:
 
-Workarounds were added in Antler v0.7.1 (avoidance of disjunctions) that reduce
-consumption significantly, but it may still be an issue for large test
-packages.  To accomodate larger packages, either increase the amount of physical
-memory available, or split large test packages into multiple packages when
-necessary.  Once the config is parsed, running the tests typically takes much
-less memory.
+* Pay attention to memory consumption when you use CUE disjunctions. Avoid them
+  if necessary.
+* Split larger packages into multiple packages when necessary.
+* Add more physical memory. :)
+
+Note that once the CUE config is parsed, the excess memory is freed, and memory
+consumption is much lower during the test.
 
 ### Visualization
 
