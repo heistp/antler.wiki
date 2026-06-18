@@ -52,6 +52,16 @@ of the following methods, or both:
 * Set `TCPInfoInterval` to some duration to choose the amount of time between
   recording `tcp_info` data for the stream, obtained from the Linux kernel.
 
+### Buffering
+
+The `System` runner may capture large amounts of data, e.g. the output from
+`tcpdump`. By default this is streamed from the nodes back to antler, but data
+may optionally be buffered during the test either to memory or temporary files,
+then sent back to antler after the test completes. This is useful when running a
+node over ssh where the control and test links are the same, so as not to affect
+the results. See the documentation in `node.System`s `Stdout` field for more
+details.
+
 ### Durations
 
 In [config.cue](../blob/main/config.cue), there are a number of places where

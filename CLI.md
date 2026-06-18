@@ -52,6 +52,23 @@ no arguments, and always re-runs all reports.
 If a report generates an output file with exactly the same contents as a prior
 version, it is hard linked to the prior version to reduce disk usage.
 
+## Listing Results (antler results)
+
+The `antler results` command lists the results directories.
+
+## Logs (antler log)
+
+The `antler log` command emits log entries from .gob files, or directories of
+.gob files, sorted by time.
+
+## Removing Results (antler remove)
+
+The `antler remove` command removes results directories by name, and re-links
+the latest symlink as necessary. Use the `results` command to list the results
+directories. If you give the name of the latest symlink ("latest" by default),
+then the latest result is removed. The `-n` flag may be used to see what results
+**would** be removed before going through with the removal.
+
 ## HTTP Server (antler server)
 
 The `antler server` command runs a web server that serves the project's results
