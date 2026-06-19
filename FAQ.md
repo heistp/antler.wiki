@@ -1,9 +1,9 @@
 ## Why is Antler slow to start up?
 
 The CUE evaluator can be slow to parse large test packages, however this has
-improved a lot with Antler v1.1 / CUE 0.16.1. If you still see a problem with
-this, file an issue. See [CUE Evaluator](Home#cue-evaluator) for more
-information.
+improved with Antler v1.1 / CUE 0.16.1. If you still see a problem with this,
+try to reduce your use of disjunctions, or file an issue if it's a problem. See
+[CUE Evaluator](Home#cue-evaluator) for more information.
 
 ## Why does the plotted Linux delivery rate sometimes look incorrect?
 
